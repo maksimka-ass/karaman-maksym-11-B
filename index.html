@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Кінотеатр</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+button:hover {
+    background-color: #cc0000;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🎬 Кінотеатр</header>
+
+<div class="container">
+
+<!-- Вибір сеансів -->
+<div class="block">
+<h2>🎥 Вибір сеансів</h2>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba">
+<p>Аватар: Вогонь і попіл</p>
+<button onclick="buyTicket('Аватар')">Купити квиток</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c">
+<p>Зоотрополіс 2</p>
+<button onclick="buyTicket('Зоотрополіс 2')">Купити квиток</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f">
+<p>Сайлент Гілл: Повернення</p>
+<button onclick="buyTicket('Сайлент Гілл')">Купити квиток</button>
+</div>
+
+</div>
+
+<!-- Схема залу -->
+<div class="block">
+<h2>🪑 Схема залу</h2>
+
+<div class="row" onclick="toggleSeats(1)">1 ряд</div>
+<div class="seats" id="row1"></div>
+
+<div class="row" onclick="toggleSeats(2)">2 ряд</div>
+<div class="seats" id="row2"></div>
+
+<div class="row" onclick="toggleSeats(3)">3 ряд</div>
+<div class="seats" id="row3"></div>
+
+<div class="row" onclick="toggleSeats(4)">4 ряд</div>
+<div class="seats" id="row4"></div>
+
+<div class="row" onclick="toggleSeats(5)">5 ряд</div>
+<div class="seats" id="row5"></div>
+
+</div>
+
+<!-- Онлайн бар -->
+<div class="block">
+<h2>🍿 Онлайн-бар</h2>
+
+<div class="card">
+<!-- НОВЕ НОРМАЛЬНЕ ФОТО ПОПКОРНУ -->
+<img src="https://images.unsplash.com/photo-1578849278619-e73505e9610f">
+<p>Попкорн (солоний, сирний, карамель)</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1581006852262-e4307cf6283a">
+<p>Напої (Pepsi, соки, кава, чай)</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+<p>Комбо-меню</p>
+</div>
+
+</div>
+
+</div>
+
+<footer>© 2026 Кінотеатр</footer>
+
+<script>
+// створення місць
+for (let i = 1; i <= 5; i++) {
+    let row = document.getElementById("row" + i);
+
+    for (let j = 1; j <= 8; j++) {
+        let seat = document.createElement("div");
+        seat.classList.add("seat");
+
+        seat.onclick = function() {
+            seat.classList.toggle("selected");
+        };
+
+        row.appendChild(seat);
+    }
+}
+
+// відкриття ряду
+function toggleSeats(row) {
+    let el = document.getElementById("row" + row);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+// кнопка купівлі
+function buyTicket(movie) {
+    alert("Ви купили квиток на: " + movie);
+}
+</script>
+
+</body>
+</html>
